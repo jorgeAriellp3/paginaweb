@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión</title>
+
     <style>
         * {
             box-sizing: border-box;
@@ -13,21 +15,31 @@
         }
 
         body {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('img/arete.webp');
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url('img/arete.webp');
+
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            height: 100vh;
+
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
+        /* CONTENEDOR DEL LOGIN */
         .login-container {
             background-color: rgba(255, 255, 255, 0.94);
             padding: 40px 35px;
             border-radius: 12px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
             width: 100%;
             max-width: 380px;
         }
@@ -40,6 +52,7 @@
             font-weight: 600;
         }
 
+        /* CAMPOS */
         .input-group {
             margin-bottom: 20px;
         }
@@ -67,6 +80,29 @@
             box-shadow: 0 0 5px rgba(42, 82, 152, 0.2);
         }
 
+        /* MENSAJE DE ERROR */
+        .error-msg {
+            display: none;
+            background-color: #ffe6e6;
+            color: #d93025;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 18px;
+            border: 1px solid #f5c2c7;
+        }
+
+        /* CONTENEDOR DE BOTONES */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            margin-top: 5px;
+        }
+
+        /* BOTÓN PRINCIPAL */
         .btn-submit {
             width: 100%;
             padding: 12px;
@@ -84,29 +120,55 @@
             background-color: #1e3c72;
         }
 
-        .error-msg {
-            display: none;
-            background-color: #ffe6e6;
-            color: #d93025;
-            padding: 10px;
+        /* BOTÓN SECUNDARIO */
+        .btn-inicio {
+            width: auto;
+            min-width: 115px;
+            padding: 8px 18px;
+
+            background-color: transparent;
+            color: #2a5298;
+
+            border: 1px solid #2a5298;
             border-radius: 6px;
-            font-size: 14px;
-            text-align: center;
-            margin-bottom: 18px;
-            border: 1px solid #f5c2c7;
+
+            font-size: 13px;
+            font-weight: 500;
+
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
+        .btn-inicio:hover {
+            background-color: #2a5298;
+            color: white;
+        }
+
+        /* TEXTO INFORMATIVO */
         .hint {
             margin-top: 15px;
             text-align: center;
             font-size: 12px;
             color: #888888;
         }
+
+        /* AJUSTES PARA CELULARES */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 25px;
+            }
+
+            .login-container h2 {
+                font-size: 22px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <div class="login-container">
+
         <h2>Bienvenido</h2>
 
         <div id="error-msg" class="error-msg">
@@ -114,26 +176,51 @@
         </div>
 
         <form id="loginForm">
+
             <div class="input-group">
                 <label for="usuario">Usuario</label>
-                <input type="text" id="usuario" name="usuario" placeholder="Ingresa tu usuario" required autocomplete="off">
+
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    placeholder="Ingresa tu usuario"
+                    required
+                    autocomplete="off"
+                >
             </div>
 
             <div class="input-group">
                 <label for="password">Contraseña</label>
-                <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Ingresa tu contraseña"
+                    required
+                >
             </div>
 
-           <button type="submit" class="btn-submit">Iniciar Sesión</button>
+            <!-- BOTONES -->
+            <div class="button-group">
 
-<button type="button" class="btn-submit"
-        onclick="window.location.href='inicio.html'">
-    Ir a inicio
-</button>
-            
+                <button type="submit" class="btn-submit">
+                    Iniciar Sesión
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-inicio"
+                    onclick="window.location.href='inicio.html'"
+                >
+                    Ir a inicio
+                </button>
+
+            </div>
+
         </form>
 
-       
     </div>
 
     <script>
@@ -141,6 +228,7 @@
         const PASSWORD_VALIDO = "123";
 
         document.getElementById("loginForm").addEventListener("submit", function(event) {
+
             event.preventDefault();
 
             const usuario = document.getElementById("usuario").value.trim();
@@ -148,11 +236,17 @@
             const errorMsg = document.getElementById("error-msg");
 
             if (usuario === USUARIO_VALIDO && password === PASSWORD_VALIDO) {
+
                 errorMsg.style.display = "none";
+
                 window.location.href = "pact.html";
+
             } else {
+
                 errorMsg.style.display = "block";
+
             }
+
         });
     </script>
 
